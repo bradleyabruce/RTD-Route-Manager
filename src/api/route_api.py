@@ -17,5 +17,5 @@ def get_route_by_route_id(route_id):
         WHERE route_id = '{route_id}'
         LIMIT 1"""
     
-    route = connection.query_into_object(route_query, Route)
+    route = connection.query_into_single_object(route_query, Route)
     return route

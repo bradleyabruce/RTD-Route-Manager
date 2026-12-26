@@ -15,7 +15,7 @@ def get_trip_by_trip_id(trip_id):
         WHERE trip_id = '{trip_id}'
         LIMIT 1'''
     
-    trip = connection.query_into_object(trip_query, Trip)
+    trip = connection.query_into_single_object(trip_query, Trip)
     return trip
 
 def get_all_trips_for_route_id(route_id):
@@ -31,5 +31,5 @@ def get_all_trips_for_route_id(route_id):
         FROM [TRIPS]
         WHERE route_id = '{route_id}'
         '''
-    trips = connection.query_into_object(all_trips_for_route_query, Trip)
+    trips = connection.query_into_object_array(all_trips_for_route_query, Trip)
     return trips

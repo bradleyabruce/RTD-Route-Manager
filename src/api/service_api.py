@@ -23,7 +23,7 @@ def get_service_by_service_id(service_id):
         WHERE service_id = '{service_id}'
         LIMIT 1'''
 
-    service = connection.query_into_object(service_query, Service)
+    service = connection.query_into_single_object(service_query, Service)
     return service
 
 #***********************************
@@ -46,9 +46,10 @@ def get_service_for_trip(trip_id):
            c.end_date
         FROM [CALENDAR] c
         LEFT JOIN [TRIPS] t ON t.service_id = c.service_id
-        WHERE t.trip_id = {trip_id}'''
+        WHERE t.trip_id = {trip_id}
+        LIMIT 1'''
     
-    service = connection.query_into_object(service_query, Service)
+    service = connection.query_into_single_object(service_query, Service)
     return service
 
 #***********************************
