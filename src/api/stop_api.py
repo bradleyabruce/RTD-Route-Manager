@@ -22,7 +22,7 @@ def get_stop_by_stop_id(stop_id):
         LIMIT 1
         '''
     
-    stop = connection.query_into_object(stop_query, Stop)
+    stop = connection.query_into_single_object(stop_query, Stop)
     return stop
 
 def get_all_routes_for_stop_id(stop_id):
@@ -36,5 +36,5 @@ def get_all_routes_for_stop_id(stop_id):
         ORDER BY r.route_id
         '''
     
-    route_ids = connection.query_into_object(all_routes_for_stop_id_query, str)
+    route_ids = connection.query_into_object_array(all_routes_for_stop_id_query, str)
     return route_ids

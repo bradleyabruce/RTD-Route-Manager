@@ -20,7 +20,7 @@ def get_all_stop_times_for_trip_id(trip_id):
         WHERE trip_id = {trip_id}
         ORDER BY stop_sequence
     '''
-    stop_times = connection.query_into_object(get_all_stop_times_for_trip_query, Stop_Time)
+    stop_times = connection.query_into_object_array(get_all_stop_times_for_trip_query, Stop_Time)
 
     # Populate the Stop and Trip object for each Stop_Time object
     for stop_time in stop_times:

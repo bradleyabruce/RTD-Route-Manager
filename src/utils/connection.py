@@ -67,35 +67,32 @@ def query(sql):
 
 
 #**************************************
-# query_into_object()
+# query_into_single_object()
 #    - Returns query() function's result parsed into a given object.
 #**************************************
-def query_into_object(sql_query, datatype):
+def query_into_single_object(sql_query, datatype):
      query_result = query(sql_query)
 
-     if query_result is None:
+     if query_result is None or len(query_result) == 0:
           return None
 
-     query_results_count = len(query_result)
-     
-     # Return None if query returned no results.
-     if query_results_count == 0:
-          return None
-
-     # Return single object if query returned 1 result.
-     elif query_results_count == 1:
+     else:
           query_result_dictionary = query_result.iloc[0].to_dict()
           return datatype(query_result_dictionary)
-     
-     # Return array of objects if query returned multiple results.
-     # Not yet implemented.
-     else:
-          objectArray = []
 
-          # Loop through every result, convert it to the requested type, and add it to our array to return.
-          for result_index in range(query_results_count):
-               result_dictionary = query_result.iloc[result_index].to_dict()
-               result_object = datatype(result_dictionary)
-               objectArray.append(result_object)
 
-          return objectArray
+#**************************************
+# query_into_object_array()
+#    - Returns query() function's result parsed into an array of given objects.
+#**************************************
+def query_into_object_array(sql_query, datatype):
+     objectArray = []
+     query_result = query(sql_query)
+
+     # Loop through every result, convert it to the requested type, and add it to our array to return.
+     for result_index in range(len(query_result)):
+          result_dictionary = query_result.iloc[result_index].to_dict()
+          result_object = datatype(result_dictionary)
+          objectArray.append(result_object)
+
+     return objectArray
