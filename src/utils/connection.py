@@ -18,7 +18,7 @@ DATA_FILE_PLACEHOLDERS = [
 
 #**************************************
 # get_data_directory
-#    - Returns absolute path as string of current data directory.
+#    - Returns absolute path of current data directory as a string.
 #**************************************
 def get_data_directory():
      current_directory = Path(__file__).resolve().parent
@@ -28,15 +28,22 @@ def get_data_directory():
 
 #**************************************
 # replace_sql_placeholders_with_data_file_names
-#    - Replace table placeholder names with actual data file name
+#    - Replace table placeholder names with actual data file name.
 #**************************************
 def replace_sql_placeholders_with_data_file_names(sql):     
-     
-     for data_file_placeholder in DATA_FILE_PLACEHOLDERS:
-          sql = sql.replace(
-               data_file_placeholder["placeholder"], 
-               "read_csv_auto('" + get_data_directory() + "/" + data_file_placeholder["data_file"] + "')"
-          )
+
+     for current_data_file_placeholder in DATA_FILE_PLACEHOLDERS:
+
+          replaced_sql_placeholder_segment = ""
+          if current_data_file_placeholder["placeholder"] in sql:
+               
+               replaced_sql_placeholder_segment = f'''read_csv_auto("{get_data_directory()}/{current_data_file_placeholder["data_file"]}")'''
+
+               sql = sql.replace(
+                    current_data_file_placeholder["placeholder"],
+                    replaced_sql_placeholder_segment
+               )
+
      return sql
 
 

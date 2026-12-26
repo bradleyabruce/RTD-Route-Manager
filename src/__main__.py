@@ -31,3 +31,7 @@ print(stop.wheelchair_boarding)
 active_days = service_api.get_days_for_service("WK")
 for day in active_days:
     print(day)
+
+routes_for_stop_id = stop_api.get_all_routes_for_stop_id('17731')
+for route_id in routes_for_stop_id:
+    print(route_id)
