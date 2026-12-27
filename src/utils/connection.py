@@ -2,7 +2,7 @@ import duckdb
 from pathlib import Path
 
 
-CURRENT_DATA_FOLDER = 'data_20260927_20270102'
+CURRENT_DATA_FOLDER = 'data_20270103_20270327'
 DATA_FILE_PLACEHOLDERS = [
      {"placeholder": "[AGENCY]", "data_file": "agency.csv"},
      {"placeholder": "[CALENDAR_DATES]", "data_file": "calendar_dates.csv"},
